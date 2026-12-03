@@ -1,0 +1,17 @@
+Source: plymouth-sound
+Section: sound
+Priority: optional
+Maintainer: m4dm4x1337 <madmax@example.invalid>
+Build-Depends: debhelper-compat (= 11)
+Standards-Version: 4.7.2
+
+Package: plymouth-sound
+Architecture: all
+Depends: ${misc:Depends}, initramfs-audio (>= 1.2), initramfs-tools
+Suggests: plymouth
+Homepage: https://github.com/m4dm4x1337/plymouth-sound
+Description: simple boot sound support for the initramfs
+ This package provides a simple boot sound for the initramfs.
+ It installs one default .wav file, manages it via update-alternatives,
+ copies the selected sound into the initramfs, and starts playback during
+ early boot with ALSA.

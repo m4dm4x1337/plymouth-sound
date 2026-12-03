@@ -1,0 +1,28 @@
+#!/bin/sh
+
+set -e
+
+ALTERNATIVE=/usr/share/plymouth/sound-themes/default.plymouth-sound
+DEFAULT_SOUND=/usr/share/plymouth/sound-themes/default/cyberpunk-moonlight-sonata.wav
+
+do_install_alternative() {
+  if [ -f "$DEFAULT_SOUND" ]; then
+    update-alternatives \
+      --install "$ALTERNATIVE" default.plymouth-sound "$DEFAULT_SOUND" 100
+  fi
+}
+
+do_update_initramfs() {
+  if command -v update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u -k all
+  fi
+}
+
+case "${1}" in
+  configure)
+    do_install_alternative
+    do_update_initramfs
+    ;;
+esac
+
+#DEBHELPER#

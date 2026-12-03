@@ -1,0 +1,45 @@
+#!/bin/sh
+
+# Plymouth-Sound (hook script)
+# Copyright (C) 2026 m4dm4x1337
+#
+# This file is part of the plymouth-sound debian package.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+
+PREREQ=""
+
+prereqs() {
+  echo "${PREREQ}"
+}
+
+case "$1" in
+  prereqs)
+    prereqs
+    exit 0
+    ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+ALTERNATIVE=/usr/share/plymouth/sound-themes/default.plymouth-sound
+THEME_DIR=/usr/share/plymouth-sound/themes
+DEFAULT_SOUND=$THEME_DIR/default.plymouth-sound.wav
+
+if [ -L "$ALTERNATIVE" ]; then
+  TARGET=$( readlink -f "$ALTERNATIVE" 2>/dev/null ) || TARGET=
+  if [ -n "$TARGET" ] && [ -f "$TARGET" ]; then
+    if [ "${verbose:-}" = "y" ]; then
+      echo "Adding config $TARGET"
+    fi
+    [ -d "${DESTDIR}${THEME_DIR}" ] || mkdir -p "${DESTDIR}${THEME_DIR}"
+    cp -pP "$TARGET" "${DESTDIR}${THEME_DIR}/"
+    rm -f "${DESTDIR}${DEFAULT_SOUND}"
+    ln -s "${TARGET##*/}" "${DESTDIR}${DEFAULT_SOUND}"
+  elif [ "${verbose:-}" = "y" ]; then
+    echo "[WARNING] could not resolve $ALTERNATIVE" >&2
+  fi
+fi

@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -e
+
+rm -rf \
+  plymouth-sound_*_* \
+  plymouth-sound_*.dsc \
+  plymouth-sound_*.tar.* \
+  plymouth-sound/debian/files \
+  plymouth-sound/debian/plymouth-sound/ \
+  plymouth-sound/debian/plymouth-sound.substvars \
+  plymouth-sound/debian/plymouth-sound.debhelper.log \
+  plymouth-sound/debian/debhelper-build-stamp \
+  plymouth-sound/debian/.debhelper/

@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -e
+
+ALTERNATIVE=/usr/share/plymouth/sound-themes/default.plymouth-sound
+DEFAULT_SOUND=/usr/share/plymouth/sound-themes/default/cyberpunk-moonlight-sonata.wav
+
+do_remove_alternative() {
+  if [ -f "$DEFAULT_SOUND" ] || [ -L "$ALTERNATIVE" ]; then
+    update-alternatives --remove default.plymouth-sound "$DEFAULT_SOUND" || true
+  fi
+}
+
+case "${1}" in
+  remove)
+    do_remove_alternative
+    ;;
+esac
+
+#DEBHELPER#
