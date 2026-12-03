@@ -15,7 +15,7 @@ screen.
 
 ## Demo
 
-[Watch the boot sound demo](resources/videos/screen-rec.mp4).
+https://github.com/user-attachments/assets/299a112b-b89c-4cfe-ac44-0d6201e5af09
 
 The recording shows the sound playing alongside the Plymouth boot animation
 before the desktop session starts.
